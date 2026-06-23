@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goal Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Goal Tracker</h1>
+      <button id="addGoalBtn" class="btn btn-primary">+ New Goal</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">Dashboard</button>
+      <button class="tab" data-tab="goals">My Goals</button>
+    </nav>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="tab-content active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-number" id="totalGoals">0</span>
+          <span class="stat-label">Total Goals</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="completedGoals">0</span>
+          <span class="stat-label">Completed</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="inProgressGoals">0</span>
+          <span class="stat-label">In Progress</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" id="overdueGoals">0</span>
+          <span class="stat-label">Overdue</span>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <h2>Overall Progress</h2>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="overallProgress" style="width: 0%"></div>
+        </div>
+        <span class="progress-text" id="overallProgressText">0%</span>
+      </div>
+
+      <div class="categories-section">
+        <h2>By Category</h2>
+        <div id="categoryStats" class="category-stats"></div>
+      </div>
+
+      <div class="upcoming-section">
+        <h2>Upcoming Deadlines</h2>
+        <div id="upcomingDeadlines" class="upcoming-list"></div>
+      </div>
+    </section>
+
+    <!-- Goals List -->
+    <section id="goals" class="tab-content">
+      <div class="goals-toolbar">
+        <select id="filterCategory" class="filter-select">
+          <option value="all">All Categories</option>
+        </select>
+        <select id="filterStatus" class="filter-select">
+          <option value="all">All Status</option>
+          <option value="not-started">Not Started</option>
+          <option value="in-progress">In Progress</option>
+          <option value="completed">Completed</option>
+        </select>
+        <select id="sortBy" class="filter-select">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="deadline">Deadline</option>
+          <option value="progress">Progress</option>
+        </select>
+      </div>
+      <div id="goalsList" class="goals-list"></div>
+    </section>
+  </div>
+
+  <!-- Goal Modal -->
+  <div id="goalModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Goal</h2>
+        <button id="closeModal" class="close-btn">&times;</button>
+      </div>
+      <form id="goalForm">
+        <input type="hidden" id="goalId">
+        <div class="form-group">
+          <label for="goalName">Goal Name *</label>
+          <input type="text" id="goalName" required placeholder="e.g. Learn Spanish">
+        </div>
+        <div class="form-group">
+          <label for="goalDescription">Description</label>
+          <textarea id="goalDescription" rows="3" placeholder="What do you want to achieve?"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="goalCategory">Category *</label>
+            <select id="goalCategory" required>
+              <option value="Personal">Personal</option>
+              <option value="Career">Career</option>
+              <option value="Health">Health</option>
+              <option value="Finance">Finance</option>
+              <option value="Education">Education</option>
+              <option value="Hobbies">Hobbies</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="goalPriority">Priority *</label>
+            <select id="goalPriority" required>
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="goalDeadline">Due Date</label>
+            <input type="date" id="goalDeadline">
+          </div>
+          <div class="form-group">
+            <label for="goalStatus">Status</label>
+            <select id="goalStatus">
+              <option value="not-started">Not Started</option>
+              <option value="in-progress">In Progress</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="goalProgress">Progress: <span id="progressValue">0</span>%</label>
+          <input type="range" id="goalProgress" min="0" max="100" value="0">
+        </div>
+        <div class="form-group">
+          <label>Tags</label>
+          <div class="tags-input">
+            <div id="tagsContainer" class="tags-container"></div>
+            <input type="text" id="tagInput" placeholder="Add tag and press Enter">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="deleteGoalBtn" class="btn btn-danger" style="display:none">Delete</button>
+          <div class="form-actions-right">
+            <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Goal</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
